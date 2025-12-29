@@ -1,0 +1,187 @@
+<!-- src/main/resources/static/api-docs.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Service API Documentation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { padding: 20px; background-color: #f8f9fa; }
+        .endpoint-card { margin-bottom: 20px; }
+        .badge-get { background-color: #28a745; }
+        .badge-post { background-color: #007bff; }
+        .response-box { background: #f1f1f1; padding: 15px; border-radius: 5px; margin-top: 20px; }
+        pre { background: #2d2d2d; color: #f8f8f2; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1 class="mt-4 mb-4">📊 Stock Service API Documentation</h1>
+
+    <div class="alert alert-info">
+        <strong>Base URL:</strong> <code>http://localhost:8080</code>
+    </div>
+
+    <!-- User Management -->
+    <h2 class="mt-5 mb-3">👤 User Management</h2>
+
+    <div class="card endpoint-card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span><span class="badge badge-get">GET</span> /api/user</span>
+            <button class="btn btn-sm btn-outline-primary" onclick="testEndpoint('GET', '/api/user')">Test</button>
+        </div>
+        <div class="card-body">
+            <p class="card-text">Get User API information</p>
+            <pre>curl http://localhost:8080/api/user</pre>
+        </div>
+    </div>
+
+    <div class="card endpoint-card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span><span class="badge badge-post">POST</span> /api/user/register</span>
+            <button class="btn btn-sm btn-outline-primary" onclick="testRegistration()">Test</button>
+        </div>
+        <div class="card-body">
+            <p class="card-text">Register new user</p>
+            <pre>curl -X POST http://localhost:8080/api/user/register \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Test User","email":"test@example.com","password":"password123"}'</pre>
+            <div class="row mt-3">
+                <div class="col-md-4">
+                    <input type="text" id="regName" class="form-control mb-2" placeholder="Name" value="Test User">
+                </div>
+                <div class="col-md-4">
+                    <input type="email" id="regEmail" class="form-control mb-2" placeholder="Email" value="test@example.com">
+                </div>
+                <div class="col-md-4">
+                    <input type="password" id="regPassword" class="form-control mb-2" placeholder="Password" value="password123">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card endpoint-card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span><span class="badge badge-get">GET</span> /api/user/all</span>
+            <button class="btn btn-sm btn-outline-primary" onclick="testEndpoint('GET', '/api/user/all')">Test</button>
+        </div>
+        <div class="card-body">
+            <p class="card-text">Get all users</p>
+            <pre>curl http://localhost:8080/api/user/all</pre>
+        </div>
+    </div>
+
+    <!-- Test Endpoints -->
+    <h2 class="mt-5 mb-3">🧪 Test Endpoints</h2>
+
+    <div class="card endpoint-card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span><span class="badge badge-get">GET</span> /</span>
+            <button class="btn btn-sm btn-outline-primary" onclick="testEndpoint('GET', '/')">Test</button>
+        </div>
+        <div class="card-body">
+            <p class="card-text">Home page</p>
+            <pre>curl http://localhost:8080/</pre>
+        </div>
+    </div>
+
+    <div class="card endpoint-card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span><span class="badge badge-get">GET</span> /test</span>
+            <button class="btn btn-sm btn-outline-primary" onclick="testEndpoint('GET', '/test')">Test</button>
+        </div>
+        <div class="card-body">
+            <p class="card-text">Test endpoint</p>
+            <pre>curl http://localhost:8080/test</pre>
+        </div>
+    </div>
+
+    <div class="card endpoint-card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span><span class="badge badge-get">GET</span> /health</span>
+            <button class="btn btn-sm btn-outline-primary" onclick="testEndpoint('GET', '/health')">Test</button>
+        </div>
+        <div class="card-body">
+            <p class="card-text">Health check</p>
+            <pre>curl http://localhost:8080/health</pre>
+        </div>
+    </div>
+
+    <!-- Database -->
+    <h2 class="mt-5 mb-3">🗄️ Database</h2>
+
+    <div class="alert alert-warning">
+        <strong>H2 Console:</strong> <a href="/h2-console" target="_blank">http://localhost:8080/h2-console</a><br>
+        <strong>JDBC URL:</strong> jdbc:h2:mem:testdb<br>
+        <strong>Username:</strong> sa<br>
+        <strong>Password:</strong> (leave empty)
+    </div>
+
+    <!-- Response Area -->
+    <div class="response-box">
+        <h5>API Response:</h5>
+        <pre id="response">Click "Test" buttons to see responses</pre>
+    </div>
+</div>
+
+<script>
+    async function testEndpoint(method, endpoint) {
+        try {
+            const response = await fetch(endpoint, {
+                method: method,
+                headers: { 'Accept': 'application/json' }
+            });
+            const text = await response.text();
+            try {
+                const json = JSON.parse(text);
+                document.getElementById('response').textContent = JSON.stringify(json, null, 2);
+            } catch {
+                document.getElementById('response').textContent = text;
+            }
+        } catch (error) {
+            document.getElementById('response').textContent = 'Error: ' + error.message;
+        }
+    }
+
+    async function testRegistration() {
+        const user = {
+            name: document.getElementById('regName').value,
+            email: document.getElementById('regEmail').value,
+            password: document.getElementById('regPassword').value
+        };
+
+        try {
+            const response = await fetch('/api/user/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(user)
+            });
+            const text = await response.text();
+            try {
+                const json = JSON.parse(text);
+                document.getElementById('response').textContent = JSON.stringify(json, null, 2);
+            } catch {
+                document.getElementById('response').textContent = text;
+            }
+        } catch (error) {
+            document.getElementById('response').textContent = 'Error: ' + error.message;
+        }
+    }
+
+    // Add sample endpoints on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        const endpoints = [
+            {method: 'GET', path: '/', desc: 'Home page'},
+            {method: 'GET', path: '/api/user', desc: 'User API info'},
+            {method: 'POST', path: '/api/user/register', desc: 'Register user'},
+            {method: 'GET', path: '/api/user/all', desc: 'List all users'},
+            {method: 'GET', path: '/health', desc: 'Health check'}
+        ];
+    });
+</script>
+</body>
+</html>

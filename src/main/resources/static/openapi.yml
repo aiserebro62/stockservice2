@@ -1,0 +1,96 @@
+openapi: 3.0.3
+info:
+  title: Stock Service API
+  description: REST API для управления пользователями
+  version: 1.0.0
+  contact:
+    name: Stock Service Team
+
+servers:
+  - url: http://localhost:8080
+    description: Development server
+
+paths:
+  /api/user:
+    get:
+      summary: Get User API information
+      responses:
+        '200':
+          description: Success
+
+  /api/user/register:
+    post:
+      summary: Register new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  example: "Test User"
+                email:
+                  type: string
+                  format: email
+                  example: "test@example.com"
+                password:
+                  type: string
+                  format: password
+                  example: "password123"
+                  minLength: 6
+      responses:
+        '201':
+          description: User registered successfully
+        '400':
+          description: Bad request
+        '409':
+          description: User already exists
+
+  /api/user/all:
+    get:
+      summary: Get all users
+      responses:
+        '200':
+          description: List of users
+
+  /api/user/test:
+    get:
+      summary: Test endpoint
+      responses:
+        '200':
+          description: Test response
+
+  /api/user/register-test:
+    get:
+      summary: Test registration
+      responses:
+        '200':
+          description: Test user created
+
+  /api/auth/register:
+    post:
+      summary: Register user (alternative endpoint)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  example: "Test User"
+                email:
+                  type: string
+                  format: email
+                  example: "test@example.com"
+                password:
+                  type: string
+                  format: password
+                  example: "password123"
+                  minLength: 6
+      responses:
+        '201':
+          description: User registered successfully
